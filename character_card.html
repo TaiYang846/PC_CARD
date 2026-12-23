@@ -249,6 +249,7 @@ td.n select.s{width:116px;display:inline-block;color:var(--ac)}.odx{border:0;bac
 .ds,.ft{width:100%;border-collapse:collapse;margin:6px 0}.ds th,.ft th{text-align:left;color:var(--mut);font-weight:400;padding:6px 10px 6px 0;white-space:nowrap}.ds td,.ft td{padding:6px 0}.ft td,.ft th{border-bottom:1px dotted var(--ln);vertical-align:top;padding:7px 12px 7px 0}.ft td:first-child{color:var(--ac);font-weight:700;white-space:nowrap}
 .bpr{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px dotted var(--ln)}.bpr img{width:56px;height:56px;border-radius:14px;object-fit:cover;background:var(--card)}.bpn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-size:12px}.bpr select{width:200px}.bpr button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px}
 @media(max-width:560px){.bpr select{width:130px}}
+#gMsg{white-space:pre-wrap}
 </style></head><body>
 <header><div class="logo" onclick="goHome()">✦ CoC7</div><nav id="nav"></nav><input type="file" id="im" hidden accept=".json"><input type="file" id="avIn" hidden accept="image/*"><input type="file" id="bdIn" hidden accept="image/*"></header>
 <div id="lg" class="modal" hidden><div class="mb"><h3 id="lgT"></h3><p class="note" id="lgN"></p><input type="password" id="lgP" placeholder="密碼"><div class="mr"><button type="button" class="big" id="lgOk">確定</button><button type="button" id="lgNo">取消</button></div></div></div>
@@ -568,7 +569,7 @@ $('gPub').onclick=async()=>{const c=gcfg(),w=gchk(c);if(w)return gmsg(w);$('gRep
   for(const f of files){gmsg('上傳中 '+(++n)+'/'+files.length+'：'+f.path);const api=base+f.path.split('/').map(encodeURIComponent).join('/'),g=await fetch(api+ref,{headers:gh(c)});let sha;
    if(g.ok){if(f.path.startsWith('images/')){skip++;continue}sha=(await g.json()).sha}else if(g.status!==404){gmsg('讀取 '+f.path+' 失敗：'+g.status);return}
    const r=await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},gh(c)),body:JSON.stringify({message:'Update '+f.path,content:await b64(f),branch:c.branch,sha})});
-   if(!r.ok){gmsg('上傳 '+f.path+' 失敗：'+r.status+' '+((await r.json()).message||''));return}}
+   if(!r.ok){const j=await r.json().catch(()=>({}));gmsg('上傳 '+f.path+' 失敗：'+r.status+' '+(j.message||'')+(r.status===403||r.status===401?'\n👉 這個 Token 沒有寫入這個 repo 的權限（或已過期）。請到 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，編輯這個 token：① Repository access 選「Only select repositories」並勾選 '+c.repo+' ② Repository permissions 裡把 Contents 設成「Read and write」③ 儲存後回來再按一次發佈。':''));return}}
   gmsg('已發佈 '+(files.length-skip)+' 個檔案'+(skip?'（略過 '+skip+' 張已存在的圖片）':'')+'。GitHub Pages 通常 1–2 分鐘後更新。')}catch(e){gmsg('發佈失敗：'+gerr(e))}};
 applySet();
 let hsel=3;const HC=['#4a7bd0','#d36a9a','#3aa089','#d08a3a'],HN=['亞洲 男','亞洲 女','歐美 男','歐美 女'];
