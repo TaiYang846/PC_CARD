@@ -267,7 +267,7 @@ td.n select.s{width:116px;display:inline-block;color:var(--ac)}.odx{border:0;bac
 <div class="note" id="sMsg">修改後會自動儲存。有上傳圖片時以圖片為準；圖片會另存成 favicon.png 與 apple-touch-icon.png（手機「加到主畫面」用）兩個檔案，不會混在 data.js 裡。</div></section>
 <section><h2>發佈到 GitHub</h2><p class="note">訪客瀏覽網站不需要任何 token。Token 只用在這裡的「發佈到 GitHub」：幫你把名冊資料（data.js、private.js 與新增的圖片）直接更新到 repo，省去手動上傳；網頁程式 character_card.html 不會被動到。請建立只授權單一 repo 的 fine-grained token（權限：Contents → Read and write）。Token 只存在這個瀏覽器裡，不會被放進發佈出去的網頁。</p>
 <div class="g2"><label>Repo（帳號/倉庫名）<input id="gRepo" placeholder="例：yourname/coc7"></label><label>Branch<input id="gBranch" placeholder="main"></label><label>檔案路徑<input id="gPath" placeholder="character_card.html"></label><label>Token<input id="gTok" type="password" autocomplete="off" placeholder="github_pat_…"></label></div>
-<div class="btnrow"><button type="button" id="gTest">測試連線</button><button type="button" class="big" id="gPub">發佈到 GitHub</button><button type="button" id="gDl">下載資料包（zip）</button></div><div class="note" id="gMsg"></div></section>
+<div class="btnrow"><button type="button" id="gTest">測試連線</button><button type="button" class="big" id="gPub">發佈到 GitHub</button><button type="button" id="gDl">下載資料包（zip）</button><button type="button" id="gClean" title="刪除 GitHub 上已經沒有被使用的舊圖片">清理未使用的圖片</button></div><div class="note" id="gMsg"></div></section>
 <section><h2>管理密碼</h2><div class="g2"><label>目前密碼<input id="pwOld" type="password" autocomplete="off"></label><span></span><label>新密碼<input id="pwNew" type="password" autocomplete="new-password"></label><label>再次輸入新密碼<input id="pwNew2" type="password" autocomplete="new-password"></label></div><div class="btnrow"><button type="button" class="big" id="pwBtn">更改密碼</button></div><div class="note" id="pwMsg">更改後請重新「發佈」，其他裝置與公開網頁才會改用新密碼。</div></section>
 <section><h2>檔案說明</h2><table class="ft"><tr><th>檔案<th>裡面放什麼<th>誰會改它</tr>
 <tr><td>character_card.html<td>網頁程式（版面與功能），不含任何角色資料<td>Claude 給你更新時只會有這一個</tr>
@@ -578,6 +578,17 @@ $('gPub').onclick=async()=>{const c=gcfg(),w=gchk(c);if(w)return gmsg(w);$('gRep
    const r=await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},gh(c)),body:JSON.stringify({message:'Update '+f.path,content:await b64(f),branch:c.branch,sha})});
    if(!r.ok){const j=await r.json().catch(()=>({}));gmsg('上傳 '+f.path+' 失敗：'+r.status+' '+(j.message||'')+(r.status===403||r.status===401?'\n👉 這個 Token 沒有寫入這個 repo 的權限（或已過期）。請到 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，編輯這個 token：① Repository access 選「Only select repositories」並勾選 '+c.repo+' ② Repository permissions 裡把 Contents 設成「Read and write」③ 儲存後回來再按一次發佈。':''));return}}
   gmsg('已發佈 '+(files.length-skip)+' 個檔案'+(skip?'（略過 '+skip+' 張已存在的圖片）':'')+'。GitHub Pages 通常 1–2 分鐘後更新。')}catch(e){gmsg('發佈失敗：'+gerr(e))}};
+$('gClean').onclick=async()=>{const c=gcfg(),w=gchk(c);if(w)return gmsg(w);
+ try{gmsg('檢查中…');const dj=packFiles().find(f=>f.path==='data.js'),re=/images\/[^"'\s\\]+/g,keep=new Set((dj.text||"").match(re)||[]),base='https://api.github.com/repos/'+c.repo+'/contents/',ref='?ref='+encodeURIComponent(c.branch);
+  const rd=await fetch(base+'data.js'+ref,{headers:Object.assign({},gh(c),{Accept:'application/vnd.github.raw'})});
+  if(rd.ok)((await rd.text()).match(re)||[]).forEach(x=>keep.add(x));else if(rd.status!==404)return gmsg('讀取 GitHub 上的 data.js 失敗：'+rd.status);
+  if(!keep.size)return gmsg('目前的資料裡沒有任何圖片，為了安全不執行清理。');
+  const ls=await fetch(base+'images'+ref,{headers:gh(c)});if(ls.status===404)return gmsg('GitHub 上沒有 images/ 資料夾，不需要清理。');if(!ls.ok)return gmsg('讀取 images/ 失敗：'+ls.status);
+  const all=(await ls.json()).filter(x=>x.type==='file'),dead=all.filter(x=>!keep.has('images/'+x.name));
+  if(!dead.length)return gmsg('images/ 裡共 '+all.length+' 張，全部都在使用中，沒有需要清理的。');
+  if(!confirm('GitHub 的 images/ 共 '+all.length+' 張，其中 '+dead.length+' 張沒有被「GitHub 上的 data.js」或「這個瀏覽器的資料」使用。\n\n要刪除這 '+dead.length+' 張嗎？\n（建議先按一次「發佈到 GitHub」，讓兩邊資料一致再清理）'))return gmsg('已取消，沒有刪除任何檔案。');
+  let n=0;for(const x of dead){gmsg('刪除中 '+(++n)+'/'+dead.length+'：'+x.name);const r=await fetch(base+'images/'+encodeURIComponent(x.name),{method:'DELETE',headers:Object.assign({'Content-Type':'application/json'},gh(c)),body:JSON.stringify({message:'Remove unused '+x.name,sha:x.sha,branch:c.branch})});if(!r.ok){const j=await r.json().catch(()=>({}));return gmsg('刪除 '+x.name+' 失敗：'+r.status+' '+(j.message||'')+'（已刪除 '+(n-1)+' 張）')}}
+  gmsg('已刪除 '+dead.length+' 張未使用的圖片，保留 '+(all.length-dead.length)+' 張。')}catch(e){gmsg('清理失敗：'+gerr(e))}};
 applySet();
 let hsel=3;const HC=['#4a7bd0','#d36a9a','#3aa089','#d08a3a'],HN=['亞洲 男','亞洲 女','歐美 男','歐美 女'];
 function renderHT(k){hsel=k;const r=HT[k],sc=1.8;$('hsl').value=k;S('hsz',r[0]);
