@@ -1,2 +1,1 @@
-// 這個檔案放管理密碼的雜湊。請用網頁「匯出資料包」產生的 private.js 取代它。
-window.PWH=null;
+window.PWH="54d17235fe67634fa333debff0d966086c86acc57888b2080c2d2eb65f91203d";
