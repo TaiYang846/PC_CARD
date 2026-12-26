@@ -113,6 +113,17 @@ section[data-p]{scroll-margin-top:90px}
 .fg{display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}.fg b{font-size:19px}.fg small{color:var(--mut);font-size:12px}.fg svg{margin-top:6px}
 .tw tr[data-hr]{cursor:pointer}.tw tr.sel td{background:color-mix(in srgb,var(--ac) 14%,transparent)}.tw td small{color:var(--mut);margin-left:4px}
 @media print{#top{display:none}}
+body:not(.adm) .secemp{display:none!important}
+:root td.t,:root h2,:root h3,:root .sr>b,:root .hs label b,:root .sg>b,:root .grow>b,:root .chip b,:root tr.gh td,:root .tw th,:root .tw tr.gh td,:root .ign,:root td.n .s,:root td.n select.s,:root header .logo,:root .add,:root .nv>button:hover,:root .nv>button.on{color:var(--tac,var(--ac))}
+:root h2::before{color:var(--tac,var(--ac2,var(--ac)))}:root h2::after{background:linear-gradient(90deg,var(--tac,var(--ac)),var(--ac2,var(--tac,var(--ac))),transparent)}
+:root tr.gh td,:root .tw th,:root .tw tr.gh td{border-bottom-color:var(--tac,var(--ac))}:root .add{border-color:var(--tac,var(--ac))}
+
+#sk.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:10px 18px}
+#sk{overflow-x:visible}#sk table{min-width:0!important;width:100%}
+#sk td,#sk th{padding:5px 2px}#sk td .c{width:38px;padding:0 1px;text-align:center}#sk td.n{padding-right:4px;font-size:13px;line-height:1.25}#sk th{font-size:12px}#sk th.gk{font-size:11px}#sk td.h{font-size:11px;padding:5px 1px}#sk tr.gh td{padding:14px 0 5px}
+#sk th{white-space:nowrap;text-align:center}#sk th:nth-child(2){text-align:left}#sk td .c{display:block;margin:0 auto}#sk td.t,#sk td.h{text-align:center}
+@media(max-width:700px){#sk{overflow-x:auto}#sk table{min-width:560px!important}}
+
 #attrs td input{display:block;margin:0 auto}#attrs td{text-align:center}
 .bx input,.bx b{box-sizing:border-box;height:32px;min-height:32px;padding:0 3px;margin:0;line-height:30px;vertical-align:top}.sx select,.sx input{box-sizing:border-box;height:32px;min-height:32px;padding:0 3px;margin:0;line-height:30px}.sr{align-items:flex-end}.sr>b{padding-bottom:0;line-height:32px;height:32px}.bx b{display:flex;align-items:center;justify-content:center;line-height:normal;padding-top:2px}.sx select{padding-top:0;padding-bottom:0}
 html,body{overflow-x:hidden;max-width:100%}.pane,.pane section{min-width:0}.pane table{max-width:100%}.tw,.sk,.skw{overflow-x:auto}
@@ -294,16 +305,16 @@ td.n select.s{width:116px;display:inline-block;color:var(--ac)}.odx{border:0;bac
 <label class="f"><textarea id="desc" style="min-height:110px" placeholder="外貌、經歷、個性……"></textarea></label></section>
 
 <section data-p="2" id="itemsSec"><h2>攜帶物品</h2><div id="itemsBox"></div></section>
-<section data-p="1"><h2>個人特質與信念</h2><div id="ls" class="cols"></div><h3>🔒 秘密資訊 <label style="display:inline"><input type="checkbox" id="hs"> 遮蔽（截圖／列印用）</label></h3><textarea id="secret" style="min-height:90px"></textarea></section>
+<section data-p="1"><h2>個人特質與信念</h2><div id="ls" class="cols"></div><h3 id="secH">🔒 秘密資訊 <label style="display:inline"><input type="checkbox" id="hs"> 遮蔽（截圖／列印用）</label></h3><textarea id="secret" style="min-height:90px"></textarea></section>
 
-<section data-p="0"><h2>經驗包</h2><div class="g"><label>選擇經驗包<select id="pack"><option>-<option>戰場經驗包<option>警察經驗包<option>罪犯經驗包<option>醫療經驗包<option>神話經驗包</select></label></div><div class="rich" id="packN"></div></section>
-<section data-p="0"><h2>特徵</h2><div class="cols"><div><label class="f">特徵 1<span class="pair"><input id="tc1"><button type="button" onclick="rollT(1)">🎲</button></span></label><div class="rich" id="tn1"></div></div><div><label class="f">特徵 2<span class="pair"><input id="tc2"><button type="button" onclick="rollT(2)">🎲</button></span></label><div class="rich" id="tn2"></div></div></div><label class="f" style="margin-top:8px">備註<textarea id="tcN"></textarea></label></section>
+<section data-p="0" id="secPack"><h2>經驗包</h2><div class="g"><label>選擇經驗包<select id="pack"><option>-<option>戰場經驗包<option>警察經驗包<option>罪犯經驗包<option>醫療經驗包<option>神話經驗包</select></label></div><div class="rich" id="packN"></div></section>
+<section data-p="0" id="secTr"><h2>特徵</h2><div class="cols"><div><label class="f">特徵 1<span class="pair"><input id="tc1"><button type="button" onclick="rollT(1)">🎲</button></span></label><div class="rich" id="tn1"></div></div><div><label class="f">特徵 2<span class="pair"><input id="tc2"><button type="button" onclick="rollT(2)">🎲</button></span></label><div class="rich" id="tn2"></div></div></div><label class="f" style="margin-top:8px">備註<textarea id="tcN"></textarea></label></section>
 
 <section data-p="3"><h2>職業與技能點</h2><div class="g"><label>信用評級範圍<input id="crr" placeholder="例：30~60"></label><label>職業點數 第一特徵<select id="p1"></select></label><label>第二特徵<select id="p2"></select></label><label>其他點數（總數）<input id="pO" type="number"></label></div>
 <label class="f" style="margin-top:6px">職業技能<textarea id="jobSk" style="min-height:50px"></textarea></label>
 <div class="note" id="jobPts"></div><div class="pts"><span>職業點數 剩 <b id="rO"></b> ／ <span id="tO"></span></span><span>興趣點數 剩 <b id="rI"></b> ／ <span id="tI"></span></span><span>其他點數 剩 <b id="rX"></b></span></div></section>
 
-<section data-p="3"><h2>技能</h2><div class="note">初始值可手改；迴避、母語、戰鬥／火器專長（鬥毆、手槍…）與科學（數學）會自動帶入初始值。最左邊的「成長✓」代表本次有成長，會列在下方的成長技能框；最右邊的「指令✓」代表加入 CCFolia 棋子指令（沒投入點數的技能也會加入）。兩者互不影響。</div><div class="grow" id="growBox"></div><div class="cols" id="sk"></div></section>
+<section data-p="3"><h2>技能</h2><div class="grow" id="growBox"></div><div class="cols" id="sk"></div></section>
 
 <section data-p="4"><h2>武器／戰鬥傷害</h2><table id="wp"><tr><th>武器名稱<th>使用技能<th>技能點<th>傷害<th>射程<th>次數<th>彈藥</table></section>
 
@@ -338,7 +349,7 @@ const sp=ty&&'sfgSe'.includes(ty);
 const nc=ty==='n'?`<input id=n${i} placeholder="技能名稱">`:nm+(sp?specHtml(i,ty,nm,df):'');
 const ro=ty==='d'||ty==='e'?'readonly':'';
 return `<tr><td><input type=checkbox id=c${i}><td class=n>${nc}<td><input class=c type=number id=i${i} value="${it}" ${ro}>`+['o','t','g','h'].map(c=>`<td><input class=c type=number id=${c}${i}>`).join('')+`<td class=t id=w${i}><td class=h id=y${i}><td class=h id=z${i}></td><td class="cm"><input type=checkbox id=m${i} title="加入 CCFolia 棋子指令"></td></tr>`};
-$('sk').innerHTML=COL.map(c=>'<table><tr><th class=gk title="本次有成長（列入成長技能框）">成長✓<th><th>初始<th>職業<th>興趣<th>成長<th>其他<th>最終<th>½<th>⅕<th class=gk title="加入 CCFolia 棋子指令">指令✓</tr>'+c.map(([g,l])=>`<tr class=gh><td colspan=11>${g}</tr>`+l.split(' ').map(row).join('')).join('')+'</table>').join('');
+$('sk').innerHTML=COL.map(c=>'<table><tr><th class=gk title="本次有成長（列入成長技能框）">成長<th><th>初始<th>職業<th>興趣<th>成長<th>其他<th>最終<th>½<th>⅕<th class=gk title="加入 CCFolia 棋子指令">指令</tr>'+c.map(([g,l])=>`<tr class=gh><td colspan=11>${g}</tr>`+l.split(' ').map(row).join('')).join('')+'</table>').join('');
 const W0=['空手','鬥毆','','1D3+{DB}','-','-','-'];
 $('wp').innerHTML='<tr><th>武器名稱<th>使用技能<th>技能點<th>傷害<th>射程<th>次數<th>彈藥</tr>';
 for(let j=0;j<6;j++)$('wp').insertAdjacentHTML('beforeend','<tr>'+['N','S','P','D','R','A','M'].map((c,x)=>`<td><input id=w${c}${j} ${c=='N'?'list=wl':''} value="${j?'':W0[x]}" ${j==0&&c=='P'?'readonly':''}>`).join('')+'</tr>');
@@ -375,7 +386,9 @@ function recalc(){
  [1,2].forEach(k=>{const t=TR[nc($('tc'+k).value)];$('tn'+k).innerHTML=t?`<b>${esc(t[0])}</b>\n${esc(t[1])}`:''});
  const jo=jfind();S('jobPts',jo?'職業點數公式：'+jo[2]:'');
  $('secret').classList.toggle('blur',$('hs').checked);
- document.documentElement.style.setProperty('--ac',$('color').value);
+ {const em=!$('secret').value.trim();$('secret').classList.toggle('secemp',em);$('secH').classList.toggle('secemp',em)}
+ $('secPack').classList.toggle('secemp',!$('pack').value||$('pack').value==='-');$('secTr').classList.toggle('secemp',![$('tc1').value,$('tc2').value,$('tcN').value].some(x=>x.trim()));
+ pcAc();
 }
 const fields=()=>[...document.querySelectorAll('#ed input[id],#ed textarea[id],#ed select[id]')];
 const nz=t=>t.replace('霰彈槍','散彈槍').replace('機關槍','機槍'),nc=t=>t.trim().replace(/[,，.、\s]+/g,'、');
@@ -405,7 +418,7 @@ const collect=()=>{const o={};fields().forEach(e=>o[e.id]=e.type==='checkbox'?e.
 function saveCur(){if(!cur||!adm)return;cur.data=Object.assign(collect(),{avatar:cur.data.avatar,ls:cur.data.ls,msgs:cur.data.msgs,body:cur.data.body,items:cur.data.items,lock:cur.data.lock,sz:cur.data.sz});persist();S('ts','已自動儲存')}
 function load(o){Object.keys(o).forEach(k=>{if(/^c\d+$/.test(k)&&!(('m'+k.slice(1)) in o))o['m'+k.slice(1)]=o[k]});fields().forEach(e=>{if(e.id in o){if(e.type==='checkbox')e.checked=!!o[e.id];else{if(e.tagName==='SELECT'&&o[e.id]&&![...e.options].some(x=>x.value===o[e.id]))e.add(new Option(o[e.id]));e.value=o[e.id]}}});recalc()}
 function show(m){$('dir').hidden=m!=='d';$('ed').hidden=m!=='e';document.body.classList.remove('d','e');document.body.classList.add(m);S('ts','');
- if(m==='d'){document.documentElement.style.removeProperty('--ac');cur=null;goTab(tab)}scrollTo(0,0)}
+ if(m==='d'){document.documentElement.style.removeProperty('--ac');document.documentElement.style.removeProperty('--tac');cur=null;goTab(tab)}scrollTo(0,0)}
 function openC(id){if(!$('dir').hidden&&tab===0)rosterY=scrollY;cur=DB.chars.find(c=>c.id===id);fields().forEach(e=>{if(e.tagName==='SELECT'&&!e.classList.contains('sp'))while(e.options.length>DEFO[e.id])e.remove(e.options.length-1);e.type==='checkbox'?e.checked=DEF[e.id]:e.value=DEF[e.id]});fillSpecOpts();document.querySelectorAll('#ed textarea[id]').forEach(e=>e.style.height='');if(cur.data.pos&&!cur.data.ho)cur.data.ho=cur.data.pos;initLs(cur.data);load(cur.data);setAv(cur.data.avatar);renderLs();renderItems();show('e');lock();spy();document.querySelectorAll('#ls2 textarea,#ls .nc>textarea').forEach(fit);setBd(cur.data.body);Object.entries(cur.data.sz||{}).forEach(([k,h])=>{const e=$(k);if(e&&e.tagName==='TEXTAREA')e.style.height=h});setT(0);upTab();S('ts','')}
 function addC(){if(!adm)return;const c={id:uid(),data:{}};DB.chars.push(c);persist();openC(c.id)}
 function delC(){if(adm&&cur&&confirm('確定刪除「'+(cur.data.name||'未命名')+'」？（建議先匯出備份）')){DB.chars=DB.chars.filter(c=>c!==cur);persist();goBack()}}
@@ -501,7 +514,8 @@ const svg=k=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke
 const isDk=()=>{const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const THEMES=[['bubble','幸福泡泡',['#e3eff8', '#a2ccf0', '#deb9ca']],['apple','青蘋果',['#9bbb40', '#f0a832', '#d8d867']],['calico','三花貓',['#cfb7a0', '#9d8778', '#624e4b']],['swan','白鳥之淚',['#70859e', '#41344f', '#4e4e6c']],['abyss','深淵',['#2d2b1e', '#45739a', '#479a97']]];
 {const t0=lg('coc7th'),M={light:'bubble',dark:'abyss',water:'abyss'};document.documentElement.dataset.theme=M[t0]||(THEMES.some(t=>t[0]===t0)?t0:'bubble')}
-function setTheme(n){document.documentElement.dataset.theme=n;try{localStorage.setItem('coc7th',n)}catch(x){}document.querySelectorAll('#tm a').forEach(a=>a.classList.toggle('cur',a.dataset.tset===n))}
+function pcAc(){const R=document.documentElement;R.style.removeProperty('--ac');R.style.setProperty('--tac',getComputedStyle(R).getPropertyValue('--ac').trim());R.style.setProperty('--ac',$('color').value)}
+function setTheme(n){document.documentElement.dataset.theme=n;if(cur&&!$('ed').hidden)pcAc();try{localStorage.setItem('coc7th',n)}catch(x){}document.querySelectorAll('#tm a').forEach(a=>a.classList.toggle('cur',a.dataset.tset===n))}
 function th(){const r=document.documentElement;r.dataset.theme=isDk()?'light':'dark';try{localStorage.setItem('coc7th',r.dataset.theme)}catch(x){}renderNav()}
 function renderNav(){const dk=isDk(),it=[['act','palette','pal','主題'],['tab','0','user','調查員'],['tab','1','job','職業表'],['tab','2','wp','武器表'],['tab','3','tr','特徵'],['tab','4','ht','身高表'],...(adm?[['tab','5','cog','設定']]:[]),['act','login',adm?'unlock':'lock',adm?'登出':'登入']];
  $('nav').innerHTML=it.map(([t,v,i,l])=>`<div class="nv"><button type="button" data-${t}="${v}" class="${t==='tab'&&+v===tab?'on':''}">${svg(i)}<span>${l}</span></button>${v==='0'?'<div id="gm" class="menu"></div>':v==='palette'?'<div id="tm" class="menu">'+THEMES.map(([id,nm,cs])=>`<a data-tset="${id}" class="${document.documentElement.dataset.theme===id?'cur':''}"><span class="sw">${cs.map(c=>`<i style="background:${c}"></i>`).join('')}</span><span>${nm}</span></a>`).join('')+'</div>':''}</div>`).join('');renderMenu()}
