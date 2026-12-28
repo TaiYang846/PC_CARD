@@ -597,7 +597,7 @@ document.addEventListener('focusin',e=>{const n=e.target.closest('.nc');if(n)n.c
 document.addEventListener('mouseover',e=>{const n=e.target.closest('.nc');if(n)n.classList.toggle('l',n.getBoundingClientRect().right+300>innerWidth)});
 let impMode=0,etab=0;
 const detIds=['ori','mate','self','calls','fam','pet','like','good','ffood','hfood','fthing','hthing'];
-function hasDet(){const d=cur.data;return !!d.body||(d.exp||[]).some(Boolean)||detIds.some(i=>($(i).value||'').trim())||[...document.querySelectorAll('#dt input[type=hidden]')].some(e=>e.value)||((d.ls&&d.ls.dx)||[]).some(r=>r.some(x=>x&&String(x).trim()))}
+function hasDet(){const d=cur.data;return !!d.body||(d.exp||[]).some(Boolean)||detIds.some(i=>($(i).value||'').trim())||[...document.querySelectorAll('#dt input[type=hidden]:not(#mb6)')].some(e=>e.value)||((d.ls&&d.ls.dx)||[]).some(r=>r.some(x=>x&&String(x).trim()))}
 function upTab(){const s=adm||hasDet();$('ctabs').hidden=!s;if(!s&&etab===1)setT(0)}
 function setT(n){etab=n;$('shell').hidden=n!==0;$('dt').hidden=n!==1;$('tbC').classList.toggle('on',n===0);$('tbD').classList.toggle('on',n===1);if(n===0)spy()}
 function setBd(u){const i=$('bdImg');i.src=u||'';i.style.display=u?'block':'none';$('bdPh').style.display=u?'none':'flex';$('bdDel').style.display=u&&adm?'':'none';$('bdT').style.display=u&&adm?'':'none';bdApply();if(!u)bdEnd()}
