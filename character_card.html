@@ -382,7 +382,6 @@ const at=k=>v(k+'0')+v(k+'1'),sum=c=>SK.reduce((a,s)=>a+v(c+s.i),0),fin=i=>+$('w
 const myth=SK.find(s=>s.nm==='克蘇魯神話').i,fi=SK.find(s=>s.ty==='f').i;
 function recalc(){recalc0();renderSkView()}
 function recalc0(){
- {const A=document.activeElement,s=(x,y)=>{$(A===$(y)?x:y).value=$(A===$(y)?y:x).value};s('fam','fam2');s('famN','fam2N')}
  document.querySelectorAll('#ed .nc textarea[id]').forEach(e=>e.closest('.nc').classList.toggle('has',!!e.value.trim()));
  fitW($('name'),4);fitW($('kana'),6);fitW($('mod'),12);$('em').style.width=Math.max(1.6,[...$('em').value].length*1.3+.6)+'em';$('zod').value=zod($('bday').value);
  {const P=['EI','SN','TF','JP'],t=[0,1,2,3].map(k=>{const x=+$('mb'+k).value||0;return x?(x<3?P[k][0]:x>3?P[k][1]:'X'):'・'}).join('');S('mbT',/[^・]/.test(t)?t:'');document.querySelectorAll('#dt .sc').forEach(sc=>{const v=+$(sc.dataset.id).value||0;sc.querySelectorAll('i').forEach((d,k)=>d.classList.toggle('on',k+1===v));sc.querySelector('.sd').classList.toggle('has',!!$(sc.dataset.id+'N').value.trim())});if(cur)upTab()}
